@@ -1,0 +1,23 @@
+    # Stage 1: Build with Maven and Java 21
+    FROM maven:3.9.6-eclipse-temurin-21 AS build
+
+    WORKDIR /app
+    
+    # Install git to allow repo cloning
+    RUN apt-get update && apt-get install -y git
+    
+    # Clone your backend repo
+    RUN git clone https://github.com/veeru2005/CICD-EndSem-travel-backend.git .
+
+    RUN mvn clean package -DskipTests
+
+    # Stage 2: Run the Spring Boot executable JAR (pom builds a jar)
+    FROM eclipse-temurin:21-jdk
+
+    WORKDIR /app
+
+    # Copy the built jar from the build stage (Spring Boot produces a jar)
+    COPY --from=build /app/target/*.jar /app/app.jar
+
+    EXPOSE 8080
+    ENTRYPOINT ["java", "-jar", "/app/app.jar"]

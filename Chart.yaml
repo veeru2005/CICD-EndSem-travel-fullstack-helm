@@ -1,0 +1,6 @@
+apiVersion: v2
+name: travel
+description: A Helm chart for travel fullstack (MySQL + Backend + Frontend)
+type: application
+version: 0.1.0
+appVersion: "1.0"
